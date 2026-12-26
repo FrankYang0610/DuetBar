@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DuetBar — Mac and HomePod volume in your menu bar</title>
+  <meta name="description" content="Set Mac and HomePod volume independently, control Music and let DuetBar step aside when AirPods connect. Try the interactive preview for macOS 27.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="DuetBar — Two speakers. One menu bar.">
+  <meta property="og:description" content="Independent volume controls for your Mac and HomePod. Try DuetBar in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://frankyang0610.github.io/DuetBar/assets/preview.jpg">
+  <meta property="og:image:alt" content="DuetBar showing separate volume controls for MacBook Pro speakers and a living room HomePod.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/duetbar.png">
+  <link rel="preload" href="assets/wave.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body id="top">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="speakers" viewBox="0 0 32 32">
+      <path fill-rule="evenodd" d="M6 3h9a3 3 0 0 1 3 3v1h-3a5 5 0 0 0-5 5v13H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm2 4.2a1.5 1.5 0 1 0 .01 3 1.5 1.5 0 0 0-.01-3Zm1.1 6.4C4 14.5 4 21.1 9.1 22ZM16 9h10a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3Zm5 3a1.9 1.9 0 1 0 .01 3.8A1.9 1.9 0 0 0 21 12Zm0 6a4.8 4.8 0 1 0 .01 9.6A4.8 4.8 0 0 0 21 18Z"/>
+      <circle cx="21" cy="22.8" r="2.2"/>
+    </symbol>
+    <symbol id="pod" viewBox="0 0 32 32">
+      <path fill-rule="evenodd" d="M16 2C6.3 2 4 6 4 16s2.3 14 12 14 12-4.2 12-14S25.7 2 16 2Zm0 2.1c-4.5 0-7.8 1-7.8 2.1s3.3 2.1 7.8 2.1 7.8-1 7.8-2.1-3.3-2.1-7.8-2.1Z"/>
+    </symbol>
+    <symbol id="pods" viewBox="0 0 32 32">
+      <path fill-rule="evenodd" d="M9 3C4.6 3 2 5.5 2 9.8 2 13 4 15 6.6 15v10.6a2.3 2.3 0 0 0 4.6 0V12.8a5 5 0 0 0 3-4.6C14.2 5 12.1 3 9 3ZM5.5 7a1 1 0 0 1 2 0v4a1 1 0 0 1-2 0ZM23 3c4.4 0 7 2.5 7 6.8 0 3.2-2 5.2-4.6 5.2v10.6a2.3 2.3 0 0 1-4.6 0V12.8a5 5 0 0 1-3-4.6C17.8 5 19.9 3 23 3Zm3.5 4a1 1 0 0 0-2 0v4a1 1 0 0 0 2 0Z"/>
+    </symbol>
+    <symbol id="mute" viewBox="0 0 32 32">
+      <path d="M3 12h5l8-6q1.7-1.3 1.7 1.3v17.4q0 2.6-1.7 1.3l-8-6H3q-1 0-1-1v-6q0-1 1-1Z"/>
+      <path d="m22 12 7 8m0-8-7 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 28 28"><path d="M6 5.5q0-3.6 3.3-1.8l15 8.5q3 1.8 0 3.6l-15 8.5Q6 26.1 6 22.5Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 28 28"><rect x="5.5" y="4" width="6.5" height="20" rx="1.7"/><rect x="16" y="4" width="6.5" height="20" rx="1.7"/></symbol>
+    <symbol id="skip" viewBox="0 0 32 32"><path d="M1 8q0-3.4 3-1.5L15.5 14V8q0-3.4 3-1.5l12 8q2 1.5 0 3l-12 8q-3 1.9-3-1.5v-6L4 25.5Q1 27.4 1 24Z"/></symbol>
+    <symbol id="sliders" viewBox="0 0 32 32"><path d="M2 9h28M2 23h28" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="9" r="4.6"/><circle cx="11" cy="23" r="4.6"/></symbol>
+    <symbol id="music" viewBox="0 0 32 32"><path d="M10 7q0-1 .9-1.2l15-3Q28 2.4 28 4.3v17c0 4-3.5 5.7-6.3 5.7-5.3 0-5.3-6.6-.4-7.6l4-.8V9L12.6 11.6v13c0 3.2-3.8 5.2-6.6 5.2-5.4 0-5.1-6.7 0-7.7l4-.8Z"/></symbol>
+  </svg>
+
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#top"><img src="assets/duetbar.png" alt="" width="38" height="38">DuetBar</a>
+      <a href="#features" class="wide">Features</a>
+      <a href="#faq">FAQ</a>
+      <a href="#demo" class="primary">Try the demo</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <h1 id="headline">Two speakers. <span>One menu bar.</span></h1>
+      <p>Adjust your Mac and HomePod volumes separately.<br class="wide"> Play, pause, and skip tracks without switching apps.</p>
+    </section>
+
+    <section class="demo wrap" id="demo" aria-label="Interactive DuetBar preview" aria-describedby="demo-caption">
+      <div class="desktop">
+        <img class="wallpaper" src="assets/wave.webp" width="1672" height="941" fetchpriority="high" alt="">
+        <div class="panel-holder">
+          <div class="panel" id="panel">
+            <div id="mixer">
+              <div class="device mac">
+                <button id="mute-mac" type="button" class="device-icon" aria-label="Mute Mac speakers" aria-pressed="false" title="Mute Mac speakers">
+                  <svg aria-hidden="true"><use href="#speakers"/></svg>
+                </button>
+                <div class="device-main">
+                  <div class="device-heading">
+                    <div>
+                      <label for="mac">MacBook Pro Speakers</label>
+                      <span id="mac-detail">System output</span>
+                    </div>
+                    <output for="mac" aria-hidden="true">42%</output>
+                  </div>
+                  <input id="mac" type="range" min="0" max="100" value="42" style="--volume:42%">
+                </div>
+              </div>
+              <div class="device home">
+                <div class="device-icon"><svg aria-hidden="true"><use href="#pod"/></svg></div>
+                <div class="device-main">
+                  <div class="device-heading">
+                    <div>
+                      <label for="homepod">Living Room</label>
+                      <span id="home-detail">HomePod in Music</span>
+                    </div>
+                    <output for="homepod" aria-hidden="true">68%</output>
+                  </div>
+                  <input id="homepod" type="range" min="0" max="100" value="68" style="--volume:68%" aria-describedby="home-detail">
+                </div>
+              </div>
+              <div class="transport" role="group" aria-label="Music playback">
+                <button id="previous" type="button" aria-label="Previous track"><svg aria-hidden="true"><use href="#skip"/></svg></button>
+                <button id="playback" type="button" aria-label="Play"><svg aria-hidden="true"><use href="#play"/></svg></button>
+                <button id="next" type="button" aria-label="Next track"><svg aria-hidden="true"><use href="#skip"/></svg></button>
+              </div>
+            </div>
+            <div id="standby" hidden>
+              <svg aria-hidden="true"><use href="#pods"/></svg>
+              <div><strong>AirPods connected</strong><p>Controls resume when you disconnect.</p></div>
+            </div>
+          </div>
+          <div id="toast" aria-live="polite"></div>
+        </div>
+        <div class="switcher" role="group" aria-label="Simulate an AirPods connection">
+          <button type="button" aria-pressed="true" id="use-speakers"><svg aria-hidden="true"><use href="#speakers"/></svg>Speakers</button>
+          <button type="button" aria-pressed="false" id="use-pods"><svg aria-hidden="true"><use href="#pods"/></svg>AirPods</button>
+        </div>
+      </div>
+      <p id="demo-caption">Try the sliders or switch to AirPods. This silent preview leaves your audio untouched.</p>
+    </section>
+
+    <section class="features wrap" id="features" aria-labelledby="feature-title">
+      <h2 id="feature-title">Sound at your fingertips.</h2>
+      <div class="columns">
+        <article>
+          <svg aria-hidden="true"><use href="#sliders"/></svg>
+          <h3>Find your balance.</h3>
+          <p>Turn down your Mac without touching the music in the living room. Each slider adjusts the volume as you drag.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true"><use href="#music"/></svg>
+          <h3>Stay in the moment.</h3>
+          <p>Skip a song, go back a track, or pause Music right from the menu bar. Your work stays in view.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true"><use href="#pods"/></svg>
+          <h3>Put your AirPods in.</h3>
+          <p>DuetBar pauses its controls when AirPods connect. Disconnect them and the controls come right back.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">Questions? <span>Answered.</span></h2>
+        <div class="questions">
+          <details>
+            <summary>What do I need to run DuetBar?</summary>
+            <p>DuetBar is a native menu bar app for macOS 27. Mac speaker controls work on their own. Connect a HomePod through AirPlay or select one in Music to see its volume slider.</p>
+          </details>
+          <details>
+            <summary>Which HomePod will I see?</summary>
+            <p>DuetBar shows one connected HomePod. A HomePod selected as your Mac’s audio output takes priority if its volume is adjustable. Otherwise, DuetBar uses the first HomePod selected in Music. Nearby speakers stay hidden.</p>
+          </details>
+          <details>
+            <summary>Can I play the same audio on both speakers?</summary>
+            <p>DuetBar adjusts volume and playback. It leaves audio routing and synchronization to macOS, Music, and AirPlay.</p>
+          </details>
+          <details>
+            <summary>Why does Music ask for permission?</summary>
+            <p>macOS asks you to allow DuetBar to control Music so it can read playback status, change tracks, and adjust the selected HomePod. You can revoke access in System Settings under Privacy &amp; Security → Automation.</p>
+          </details>
+          <details>
+            <summary>Can I download DuetBar?</summary>
+            <p>The Mac app isn’t available for public download yet. You can try the <a href="#demo">interactive preview</a> right here in your browser.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="#top" class="brand"><img src="assets/duetbar.png" alt="" width="30" height="30">DuetBar</a>
+      <span>For macOS 27</span>
+      <button type="button" id="share" aria-live="polite">Copy page link</button>
+    </div>
+  </footer>
+</body>
+</html>
