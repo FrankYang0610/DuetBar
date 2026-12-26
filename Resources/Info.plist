@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key><string>DuetBar</string>
+    <key>CFBundleDisplayName</key><string>DuetBar</string>
+    <key>CFBundleIdentifier</key><string>local.duetbar.DuetBar</string>
+    <key>CFBundleExecutable</key><string>DuetBar</string>
+    <key>CFBundleIconFile</key><string>DuetBar</string>
+    <key>CFBundleIconName</key><string>DuetBar</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>2.0.0</string>
+    <key>CFBundleVersion</key><string>2</string>
+    <key>LSMinimumSystemVersion</key><string>27.0</string>
+    <key>LSUIElement</key><true/>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>DuetBar uses Music to control playback and adjust the volume of your selected HomePod.</string>
+</dict>
+</plist>

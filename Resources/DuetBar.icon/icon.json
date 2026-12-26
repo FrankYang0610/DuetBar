@@ -1,0 +1,74 @@
+{
+  "fill": {
+    "linear-gradient": [
+      "extended-srgb:0.21569,0.48627,1.00000,1.00000",
+      "extended-srgb:0.12941,0.09804,0.62353,1.00000"
+    ]
+  },
+  "groups": [
+    {
+      "name": "Controls",
+      "layers": [
+        {
+          "image-name": "Mac.svg",
+          "name": "Mac",
+          "glass": true
+        },
+        {
+          "image-name": "HomePod.svg",
+          "name": "HomePod",
+          "glass": true
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.6
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.46
+      }
+    },
+    {
+      "name": "Levels",
+      "layers": [
+        {
+          "image-name": "Levels.svg",
+          "name": "Levels",
+          "glass": true
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.3
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.43
+      }
+    },
+    {
+      "name": "Tracks",
+      "layers": [
+        {
+          "image-name": "Tracks.svg",
+          "name": "Tracks",
+          "glass": true
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.25
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.48
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}
